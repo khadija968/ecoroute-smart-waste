@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Paramètres (Admin) — EcoRoute{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Paramètres du système (Admin)</h1>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Dépôt central & Ville</h2>
+    <form id="depot-form">
+      <div class="form-group">
+        <label for="depot-nom">Nom du dépôt</label>
+        <input type="text" id="depot-nom" required />
+      </div>
+      <div class="form-group">
+        <label for="depot-ville">Ville</label>
+        <input type="text" id="depot-ville" required />
+      </div>
+      <div class="grid-2" style="gap: 10px;">
+        <div class="form-group">
+          <label for="depot-lat">Latitude</label>
+          <input type="number" step="any" id="depot-lat" required />
+        </div>
+        <div class="form-group">
+          <label for="depot-lng">Longitude</label>
+          <input type="number" step="any" id="depot-lng" required />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Enregistrer le dépôt</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Règles de priorité & Planification</h2>
+    <form id="params-form">
+      <p style="font-size: 0.85rem; color: var(--gris); margin-bottom: 10px;">
+        Pondérations du score (somme obligatoire = 1.00) — Somme actuelle :
+        <strong id="somme-poids">1.00</strong>
+      </p>
+      <div class="grid-2" style="gap: 10px;">
+        <div class="form-group">
+          <label for="poids_remplissage">Poids remplissage</label>
+          <input type="number" step="0.01" min="0" max="1" id="poids_remplissage" required />
+        </div>
+        <div class="form-group">
+          <label for="poids_jours">Poids jours d'attente</label>
+          <input type="number" step="0.01" min="0" max="1" id="poids_jours" required />
+        </div>
+        <div class="form-group">
+          <label for="poids_type">Poids type de lieu</label>
+          <input type="number" step="0.01" min="0" max="1" id="poids_type" required />
+        </div>
+        <div class="form-group">
+          <label for="poids_kg">Poids quantité (kg)</label>
+          <input type="number" step="0.01" min="0" max="1" id="poids_kg" required />
+        </div>
+        <div class="form-group">
+          <label for="seuil_haute">Seuil priorité Haute (0–100)</label>
+          <input type="number" min="1" max="100" id="seuil_haute" required />
+        </div>
+        <div class="form-group">
+          <label for="seuil_moyenne">Seuil priorité Moyenne (0–100)</label>
+          <input type="number" min="0" max="99" id="seuil_moyenne" required />
+        </div>
+        <div class="form-group">
+          <label for="vitesse_moyenne_kmh">Vitesse moyenne (km/h)</label>
+          <input type="number" step="1" min="1" id="vitesse_moyenne_kmh" required />
+        </div>
+        <div class="form-group">
+          <label for="rayon_ville_km">Rayon zone ville (km)</label>
+          <input type="number" step="1" min="1" id="rayon_ville_km" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="co2_kg_par_litre">Facteur CO₂ (kg par litre de diesel)</label>
+        <input type="number" step="0.01" min="0.1" id="co2_kg_par_litre" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Enregistrer les règles</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Gestion des utilisateurs</h2>
+  <form id="user-create-form" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 18px;">
+    <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+      <label for="u-nom">Nom complet</label>
+      <input type="text" id="u-nom" required placeholder="Ex: Salma Alaoui" />
+    </div>
+    <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 180px;">
+      <label for="u-email">Email</label>
+      <input type="email" id="u-email" required placeholder="salma@ecoroute.ma" />
+    </div>
+    <div class="form-group" style="margin-bottom: 0; min-width: 150px;">
+      <label for="u-mdp">Mot de passe (min 6)</label>
+      <input type="password" id="u-mdp" minlength="6" required />
+    </div>
+    <div class="form-group" style="margin-bottom: 0; min-width: 130px;">
+      <label for="u-role">Rôle</label>
+      <select id="u-role">
+        <option value="operateur">Opérateur</option>
+        <option value="chauffeur">Chauffeur</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Ajouter</button>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="users-body">
+        <tr><td colspan="6">Chargement...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/parametres.js') }}"></script>
+{% endblock %}

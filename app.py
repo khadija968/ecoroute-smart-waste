@@ -3,9 +3,13 @@ from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from flasgger import Swagger
 from sqlalchemy import text
+from flask import Flask, jsonify, redirect, render_template
 
 from config import Config
 from models import db
+from routes.auth import REVOKED_TOKENS, auth_bp
+from routes.parametres import parametres_bp
+from routes.stats import stats_bp
 
 jwt = JWTManager()
 
@@ -37,6 +41,11 @@ def create_app(config_class=Config) -> Flask:
     jwt.init_app(app)
     Swagger(app, template=SWAGGER_TEMPLATE)
 
+    # Enregistrement des Blueprints (une seule fois chacun)
+    app.register_blueprint(auth_bp, url_prefix="/api")
+    app.register_blueprint(parametres_bp, url_prefix="/api")
+    app.register_blueprint(stats_bp, url_prefix="/api")
+
     @app.get("/api/health")
     def healthcheck():
         """
@@ -44,6 +53,7 @@ def create_app(config_class=Config) -> Flask:
         ---
         tags:
           - Système
+        security: []
         responses:
           200:
             description: API et MySQL opérationnels
@@ -57,6 +67,14 @@ def create_app(config_class=Config) -> Flask:
             return jsonify({"erreur": f"Erreur MySQL : {exc}"}), 500
 
     # Gestion uniforme des erreurs JWT
+    @jwt.token_in_blocklist_loader
+    def check_if_token_revoked(jwt_header, jwt_payload):
+        return jwt_payload["jti"] in REVOKED_TOKENS
+
+    @jwt.revoked_token_loader
+    def revoked_token_callback(jwt_header, jwt_payload):
+        return jsonify({"erreur": "Session fermée, veuillez vous reconnecter"}), 401
+
     @jwt.unauthorized_loader
     def missing_token_callback(reason):
         return jsonify({"erreur": "Authentification requise"}), 401
@@ -69,6 +87,27 @@ def create_app(config_class=Config) -> Flask:
     def expired_token_callback(jwt_header, jwt_payload):
         return jsonify({"erreur": "Session expirée, veuillez vous reconnecter"}), 401
 
+    # Routes des pages HTML (Frontend)
+    @app.get("/")
+    def index_page():
+        return redirect("/login")
+
+    @app.get("/login")
+    def login_page():
+        return render_template("login.html")
+
+    @app.get("/dashboard")
+    def dashboard_page():
+        return render_template("dashboard.html")
+
+    @app.get("/stats")
+    def stats_page():
+        return render_template("stats.html")
+
+    @app.get("/parametres")
+    def parametres_page():
+        return render_template("parametres.html")
+    
     return app
 
 

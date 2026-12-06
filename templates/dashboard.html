@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord — EcoRoute{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Tableau de bord</h1>
+  <a href="/planification" class="btn btn-primary" data-roles="admin,operateur">
+    Aller à la planification
+  </a>
+</div>
+
+<div id="alerte-capacite" class="alert-banner hidden"></div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Points de collecte</div>
+    <div class="kpi-value" id="kpi-points">-</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Déchets à collecter</div>
+    <div class="kpi-value" id="kpi-kg">-</div>
+  </div>
+  <div class="kpi-card danger">
+    <div class="kpi-label">Points prioritaires (Haute)</div>
+    <div class="kpi-value" id="kpi-prio">-</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Camions disponibles</div>
+    <div class="kpi-value" id="kpi-camions">-</div>
+  </div>
+  <div class="kpi-card warning">
+    <div class="kpi-label">Capacité disponible</div>
+    <div class="kpi-value" id="kpi-capacite">-</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Déchets par priorité</h2>
+    <div id="prio-bars">Chargement...</div>
+  </div>
+
+  <div class="card">
+    <h2>Activité récente (7 derniers jours)</h2>
+    <canvas id="chart-dashboard" height="160"></canvas>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Top 5 des points les plus critiques</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Point</th>
+          <th>Type</th>
+          <th>Niveau</th>
+          <th>Quantité (kg)</th>
+          <th>Priorité</th>
+        </tr>
+      </thead>
+      <tbody id="top5-body">
+        <tr><td colspan="5">Chargement...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
