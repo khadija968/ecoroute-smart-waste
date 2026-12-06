@@ -1,0 +1,37 @@
+/* Écrans Points de collecte et Camions (Membre 2). Complète style.css sans le modifier. */
+.pc-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+#map { height: 540px; border-radius: 10px; }
+.pc-hint { color: var(--gris); font-size: 0.85rem; margin-bottom: 10px; }
+.pc-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.pc-toolbar input, .pc-toolbar select { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; }
+.pc-toolbar input[type="search"] { flex: 1; min-width: 140px; }
+th[data-tri] { cursor: pointer; user-select: none; }
+th[data-tri]:hover { color: var(--vert); }
+td, th { white-space: nowrap; }
+td.pc-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.pc-vide { color: var(--gris); text-align: center; padding: 22px 8px; white-space: normal; }
+.pc-auto { color: var(--gris); font-size: 0.75rem; }
+.pc-inactif { opacity: 0.5; }
+.pc-erreur { color: var(--rouge); font-size: 0.88rem; min-height: 1.2em; margin-bottom: 8px; }
+.pc-aide { color: var(--gris); font-size: 0.8rem; margin-top: 4px; }
+input[readonly] { background: #f3f4f6; color: var(--gris); }
+
+.pc-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+.pc-modal.open { display: flex; }
+.pc-modal-box { background: var(--blanc); border-radius: 14px; padding: 22px; width: 100%; max-width: 470px; max-height: 92vh; overflow: auto; }
+.pc-modal-box h2 { margin-bottom: 14px; font-size: 1.15rem; }
+.pc-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+.pc-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+dl.pc-fiche { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-bottom: 14px; }
+dl.pc-fiche dt { color: var(--gris); }
+dl.pc-fiche dd { margin: 0; }
+
+@media (max-width: 900px) {
+  .pc-layout { grid-template-columns: 1fr; }
+  #map { height: 380px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pc-modal-box { animation: pc-in 0.15s ease-out; }
+}
+@keyframes pc-in { from { transform: translateY(8px); opacity: 0.6; } to { transform: none; opacity: 1; } }

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Camions — EcoRoute{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/points_camions.css') }}" />{% endblock %}
+
+{% block content %}
+<div class="page-header"><h1>Camions</h1></div>
+
+<section class="card">
+  <h2 id="form-titre">Ajouter un camion</h2>
+  <form id="form-camion" novalidate>
+    <input type="hidden" id="c-id" />
+    <div class="pc-form-row">
+      <div class="form-group"><label for="c-nom">Nom</label><input id="c-nom" maxlength="100" required /></div>
+      <div class="form-group"><label for="c-cap">Capacité (kg)</label><input id="c-cap" type="number" min="1" step="any" required /></div>
+      <div class="form-group"><label for="c-conso">Consommation (L/100 km)</label><input id="c-conso" type="number" min="0" step="any" value="28" /></div>
+      <div class="form-group"><label for="c-seuil">Seuil de maintenance (km)</label><input id="c-seuil" type="number" min="1" step="any" value="10000" /></div>
+      <div class="form-group"><label for="c-chauffeur">Chauffeur affecté</label><select id="c-chauffeur"><option value="">Aucun</option></select></div>
+    </div>
+    <p id="c-erreur" class="pc-erreur" role="alert"></p>
+    <button type="submit" class="btn btn-primary" id="c-submit">Ajouter le camion</button>
+    <button type="button" class="btn btn-secondary" id="c-annuler" hidden>Annuler la modification</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Flotte <span id="compteur" class="pc-auto"></span></h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nom</th><th>Capacité</th><th>Statut</th><th>Km total</th><th>Prochaine maintenance</th><th>Chauffeur</th><th>Actions</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="pc-modal" id="modal-histo" role="dialog" aria-modal="true" aria-labelledby="histo-titre">
+  <div class="pc-modal-box">
+    <h2 id="histo-titre">Historique</h2>
+    <div id="histo-corps" class="table-wrap"></div>
+    <div class="pc-modal-actions"><button type="button" class="btn btn-secondary" data-fermer="modal-histo">Fermer</button></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/camions.js') }}"></script>{% endblock %}
