@@ -8,3 +8,4 @@ flasgger==0.9.7.1
 Flask-Cors==5.0.0
 python-dotenv==1.0.1
 setuptools
+pytest==8.3.3

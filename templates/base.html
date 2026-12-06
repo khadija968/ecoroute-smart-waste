@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}EcoRoute Smart Waste{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        EcoRoute
+        <small>Smart Waste — Taroudant</small>
+      </div>
+
+      <ul class="nav-links">
+        <li data-roles="admin,operateur">
+          <a href="/dashboard">Tableau de bord</a>
+        </li>
+        <li data-roles="admin,operateur">
+          <a href="/points">Points de collecte</a>
+        </li>
+        <li data-roles="admin,operateur">
+          <a href="/camions">Camions</a>
+        </li>
+        <li data-roles="admin,operateur">
+          <a href="/planification">Planification</a>
+        </li>
+        <li data-roles="admin,operateur">
+          <a href="/stats">Historique & Stats</a>
+        </li>
+        <li data-roles="chauffeur,admin">
+          <a href="/ma-tournee">Ma tournée</a>
+        </li>
+        <li data-roles="admin">
+          <a href="/parametres">Paramètres</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div id="sidebar-user" class="user-badge">Chargement...</div>
+        <button class="btn btn-light" onclick="logoutUser()">Déconnexion</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
