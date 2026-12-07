@@ -4,6 +4,8 @@ from flask_jwt_extended import JWTManager
 from flasgger import Swagger
 from sqlalchemy import text
 from flask import Flask, jsonify, redirect, render_template
+from routes.plan import plan_bp
+
 
 from config import Config
 from models import db
@@ -45,6 +47,8 @@ def create_app(config_class=Config) -> Flask:
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(parametres_bp, url_prefix="/api")
     app.register_blueprint(stats_bp, url_prefix="/api")
+    app.register_blueprint(plan_bp, url_prefix="/api")
+
 
     @app.get("/api/health")
     def healthcheck():
@@ -107,6 +111,14 @@ def create_app(config_class=Config) -> Flask:
     @app.get("/parametres")
     def parametres_page():
         return render_template("parametres.html")
+    
+    @app.get("/planification")
+    def planification_page():
+        return render_template("planification.html")
+
+    @app.get("/ma-tournee")
+    def ma_tournee_page():
+        return render_template("ma_tournee.html")
     
     return app
 
