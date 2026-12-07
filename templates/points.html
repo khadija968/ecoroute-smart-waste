@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Points de collecte — EcoRoute{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/points_camions.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Points de collecte</h1>
+  <button class="btn btn-primary" id="btn-ajout">Ajouter un point</button>
+</div>
+
+<div class="pc-layout">
+  <section class="card">
+    <h2>Carte</h2>
+    <p class="pc-hint">Cliquez sur la carte pour ajouter un point à cet endroit.</p>
+    <div id="map" role="region" aria-label="Carte des points de collecte"></div>
+  </section>
+
+  <section class="card">
+    <h2>Liste <span id="compteur" class="pc-auto"></span></h2>
+    <div class="pc-toolbar">
+      <input type="search" id="f-q" placeholder="Rechercher par nom" aria-label="Rechercher par nom" />
+      <select id="f-priorite" aria-label="Filtrer par priorité">
+        <option value="">Toutes priorités</option><option value="haute">Haute</option><option value="moyenne">Moyenne</option><option value="basse">Basse</option>
+      </select>
+      <select id="f-type" aria-label="Filtrer par type"><option value="">Tous types</option></select>
+      <select id="f-niveau" aria-label="Filtrer par niveau">
+        <option value="">Tous niveaux</option><option value="vide">Vide</option><option value="moyen">Moyen</option><option value="plein">Plein</option><option value="debordant">Débordant</option>
+      </select>
+    </div>
+    <div class="pc-toolbar">
+      <button class="btn btn-secondary btn-sm" id="btn-export">Exporter CSV</button>
+      <label class="btn btn-secondary btn-sm" for="f-import">Importer CSV</label>
+      <input type="file" id="f-import" accept=".csv,text/csv" hidden />
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th data-tri="nom">Nom</th><th data-tri="type">Type</th><th data-tri="kg_estime">Kg</th>
+          <th data-tri="niveau_remplissage">Niveau</th><th data-tri="priorite">Priorité</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="pc-modal" id="modal-point" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
+  <div class="pc-modal-box">
+    <h2 id="modal-titre">Nouveau point de collecte</h2>
+    <form id="form-point" novalidate>
+      <input type="hidden" id="p-id" /><input type="hidden" id="p-lat" /><input type="hidden" id="p-lng" />
+      <div class="form-group"><label for="p-pos">Position</label><input id="p-pos" readonly /></div>
+      <div class="form-group"><label for="p-nom">Nom</label><input id="p-nom" maxlength="150" required /></div>
+      <div class="form-group"><label for="p-type">Type</label><select id="p-type"></select></div>
+      <div class="form-group">
+        <label for="p-kg">Quantité de déchets présente (kg)</label>
+        <input id="p-kg" type="number" min="1" step="any" required />
+        <p class="pc-aide">Quantité au point, pas la capacité d'un camion.</p>
+      </div>
+      <div class="form-group">
+        <label for="p-niveau">Niveau de remplissage</label>
+        <select id="p-niveau"><option value="vide">Vide</option><option value="moyen" selected>Moyen</option><option value="plein">Plein</option><option value="debordant">Débordant</option></select>
+      </div>
+      <div class="form-group">
+        <label for="p-prio">Priorité</label>
+        <select id="p-prio"><option value="automatique">Automatique</option><option value="haute">Haute</option><option value="moyenne">Moyenne</option><option value="basse">Basse</option></select>
+        <p class="pc-aide">Automatique : calculée avec les pondérations de l'écran Paramètres.</p>
+      </div>
+      <p id="p-erreur" class="pc-erreur" role="alert"></p>
+      <div class="pc-modal-actions">
+        <button type="button" class="btn btn-secondary" data-fermer="modal-point">Annuler</button>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="pc-modal" id="modal-fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-titre">
+  <div class="pc-modal-box">
+    <h2 id="fiche-titre">Fiche du point</h2>
+    <div id="fiche-corps"></div>
+    <div class="pc-modal-actions"><button type="button" class="btn btn-secondary" data-fermer="modal-fiche">Fermer</button></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/points.js') }}"></script>
+{% endblock %}

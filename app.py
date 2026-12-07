@@ -8,7 +8,9 @@ from flask import Flask, jsonify, redirect, render_template
 from config import Config
 from models import db
 from routes.auth import REVOKED_TOKENS, auth_bp
+from routes.camions import camions_bp
 from routes.parametres import parametres_bp
+from routes.points import points_bp
 from routes.stats import stats_bp
 
 jwt = JWTManager()
@@ -45,6 +47,8 @@ def create_app(config_class=Config) -> Flask:
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(parametres_bp, url_prefix="/api")
     app.register_blueprint(stats_bp, url_prefix="/api")
+    app.register_blueprint(points_bp, url_prefix="/api")
+    app.register_blueprint(camions_bp, url_prefix="/api")
 
     @app.get("/api/health")
     def healthcheck():
@@ -107,6 +111,14 @@ def create_app(config_class=Config) -> Flask:
     @app.get("/parametres")
     def parametres_page():
         return render_template("parametres.html")
+
+    @app.get("/points")
+    def points_page():
+        return render_template("points.html")
+
+    @app.get("/camions")
+    def camions_page():
+        return render_template("camions.html")
     
     return app
 
