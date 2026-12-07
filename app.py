@@ -1,17 +1,15 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, redirect, render_template
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from flasgger import Swagger
 from sqlalchemy import text
-from flask import Flask, jsonify, redirect, render_template
-from routes.plan import plan_bp
-
 
 from config import Config
 from models import db
 from routes.auth import REVOKED_TOKENS, auth_bp
 from routes.camions import camions_bp
 from routes.parametres import parametres_bp
+from routes.plan import plan_bp
 from routes.points import points_bp
 from routes.stats import stats_bp
 
@@ -45,10 +43,13 @@ def create_app(config_class=Config) -> Flask:
     jwt.init_app(app)
     Swagger(app, template=SWAGGER_TEMPLATE)
 
-    # Enregistrement des Blueprints (une seule fois chacun)
+    # Enregistrement des 6 Blueprints (toute l'équipe)
     app.register_blueprint(auth_bp, url_prefix="/api")
     app.register_blueprint(parametres_bp, url_prefix="/api")
     app.register_blueprint(stats_bp, url_prefix="/api")
+    app.register_blueprint(plan_bp, url_prefix="/api")
+    app.register_blueprint(points_bp, url_prefix="/api")
+    app.register_blueprint(camions_bp, url_prefix="/api")
 
     @app.get("/api/health")
     def healthcheck():
@@ -91,7 +92,7 @@ def create_app(config_class=Config) -> Flask:
     def expired_token_callback(jwt_header, jwt_payload):
         return jsonify({"erreur": "Session expirée, veuillez vous reconnecter"}), 401
 
-    # Routes des pages HTML (Frontend)
+    # Routes des pages HTML (Frontend complet)
     @app.get("/")
     def index_page():
         return redirect("/login")
@@ -104,14 +105,6 @@ def create_app(config_class=Config) -> Flask:
     def dashboard_page():
         return render_template("dashboard.html")
 
-    @app.get("/stats")
-    def stats_page():
-        return render_template("stats.html")
-
-    @app.get("/parametres")
-    def parametres_page():
-        return render_template("parametres.html")
-
     @app.get("/points")
     def points_page():
         return render_template("points.html")
@@ -119,15 +112,23 @@ def create_app(config_class=Config) -> Flask:
     @app.get("/camions")
     def camions_page():
         return render_template("camions.html")
-    
+
     @app.get("/planification")
     def planification_page():
         return render_template("planification.html")
 
+    @app.get("/stats")
+    def stats_page():
+        return render_template("stats.html")
+
     @app.get("/ma-tournee")
     def ma_tournee_page():
         return render_template("ma_tournee.html")
-    
+
+    @app.get("/parametres")
+    def parametres_page():
+        return render_template("parametres.html")
+
     return app
 
 
