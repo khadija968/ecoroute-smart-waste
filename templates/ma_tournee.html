@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Ma tournée — EcoRoute{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  #drv-map {
+    width: 100%;
+    height: 360px;
+    border-radius: 10px;
+    border: 1px solid var(--bordure);
+  }
+  .stop-item {
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+  }
+  .stop-item.done {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+  .drv-pin {
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Ma tournée du jour</h1>
+  <button class="btn btn-secondary" onclick="chargerMaTournee()">Actualiser</button>
+</div>
+
+<div id="aucune-tournee" class="card hidden">
+  <p id="aucune-tournee-msg">Aucune tournée active assignée pour le moment.</p>
+</div>
+
+<div id="tournee-contenu" class="hidden">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Camion</div>
+      <div class="kpi-value" id="drv-camion" style="font-size: 1.2rem;">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Distance prévue</div>
+      <div class="kpi-value" id="drv-distance">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Charge prévue</div>
+      <div class="kpi-value" id="drv-charge">-</div>
+    </div>
+    <div class="kpi-card warning">
+      <div class="kpi-label">Progression</div>
+      <div class="kpi-value" id="drv-prog">-</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Carte du parcours</h2>
+    <div id="drv-map"></div>
+  </div>
+
+  <div class="card">
+    <h2>Points à collecter (dans l'ordre)</h2>
+    <div id="stops-list"></div>
+
+    <div style="margin-top: 18px;">
+      <button id="btn-terminer" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;">
+        Terminer et clôturer la tournée
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ma_tournee.js') }}"></script>
+{% endblock %}

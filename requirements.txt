@@ -9,3 +9,5 @@ Flask-Cors==5.0.0
 python-dotenv==1.0.1
 setuptools
 pytest==8.3.3
+ortools>=9.11.4210
+requests==2.32.3
